@@ -110,7 +110,7 @@ MonoBehaviour:
       minValue: 0
       maxValue: 999.999
       value: 0
-  - type: 7
+  - type: 8
     inputFields:
     - type: 2
       name: Inductance
