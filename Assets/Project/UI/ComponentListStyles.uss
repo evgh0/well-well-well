@@ -1,0 +1,42 @@
+:root {
+}
+
+.unity-foldout__toggle:checked {
+    background-color: rgba(58, 76, 90, 128);
+}
+
+VisualElement > #ValueSlider > .unity-slider-int__input > #unity-drag-container > #unity-dragger {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    aspect-ratio: 1;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+}
+
+VisualElement > #ValueSlider > .unity-slider-int__input > #unity-drag-container > #unity-tracker > #unity-fill {
+    -unity-background-image-tint-color: rgb(23, 130, 226);
+    background-color: rgb(23, 130, 226);
+    margin-top: -1px;
+    margin-bottom: -1px;
+    margin-right: 0;
+    margin-left: -1px;
+}
+
+VisualElement > #ValueSlider > .unity-slider-int__input > #unity-drag-container > #unity-tracker {
+    border-color: rgba(0, 0, 0, 0);
+}
+
+VisualElement > #FoldoutTemplate > .unity-foldout__toggle > .unity-foldout__input > #unity-checkmark {
+    background-image: url("project://database/Assets/Samples/XR%20Interaction%20Toolkit/3.4.1/XR%20Interaction%20Simulator/UI/Translate/TranslateBack@2x.png?fileID=2800000&guid=e1e3a07825d874ec2be9136fdfb7ab51&type=3#TranslateBack@2x");
+    background-color: rgba(58, 121, 187, 0);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+VisualElement > #FoldoutTemplate:checked > .unity-foldout__toggle > .unity-foldout__input > #unity-checkmark {
+    background-image: url("project://database/Assets/Samples/XR%20Interaction%20Toolkit/3.4.1/XR%20Interaction%20Simulator/UI/Translate/TranslateForward@2x.png?fileID=2800000&guid=e1be5a83864ad4b0eb0031e575739dc0&type=3#TranslateForward@2x");
+    background-color: rgba(58, 121, 187, 0);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
