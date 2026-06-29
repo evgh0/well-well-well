@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &576064747354034936
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5143028089700903643}
+  - component: {fileID: 561010132017899501}
+  m_Layer: 0
+  m_Name: ComponentManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5143028089700903643
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576064747354034936}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &561010132017899501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576064747354034936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be870561e4d1c7248ba8160e969fbbc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComponentManager
+  resistorTemplate: {fileID: 5581122048473084769, guid: 15c7c3377212c8347a090f6134c2976e, type: 3}
+  diodeTemplate: {fileID: 3073942931059556409, guid: 4f3ad90dc6760e741afcfec3a480d1f6, type: 3}
+  capacitorTemplate: {fileID: 6202808248404308777, guid: e9a9783d72eb4c442bd19d2f7f5b172d, type: 3}
+  inductorTemplate: {fileID: 3169190121090046983, guid: 3a72548ba03ed3a46bb95aa32049f2b3, type: 3}
+  ledTemplate: {fileID: 1119204283498051576, guid: 076b0a329c47b844f9fd66b9d37978f7, type: 3}
+  wireTemplate: {fileID: 5607348951388623904, guid: 41b0c640bb2aa434ba26e4d7918c1091, type: 3}
+  breadboard: {fileID: 0}
+  componentScalingFactor: 0.04
