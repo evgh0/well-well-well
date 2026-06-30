@@ -6,6 +6,13 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
 
 namespace Project.Scripts.Terminal
 {
+    
+    enum Mode {
+        Neutral,
+        Wire,
+        Resistor
+    }
+
     public class TerminalInteractionController : MonoBehaviour
     {
         [SerializeField] private NearFarInteractor rightControllerInteractor;
@@ -13,12 +20,14 @@ namespace Project.Scripts.Terminal
         [SerializeField] private Camera targetCamera;
         [SerializeField] private LayerMask terminalContainerLayers = ~0;
         [SerializeField] private float maxRayDistance = 100f;
+        [SerializeField] private GameObject prefab;
 
         private global::BreadboardTerminal hoveredTerminal;
         private global::BreadboardTerminal firstSelectedTerminal;
         private readonly List<Collider> controllerCastColliders = new List<Collider>();
         private readonly List<RaycastHit> controllerCastHits = new List<RaycastHit>();
         private PointerSource activePointerSource;
+        private Mode mode = Mode.Neutral;
 
         private enum PointerSource
         {
@@ -299,6 +308,21 @@ namespace Project.Scripts.Terminal
             return (layerMask.value & (1 << layer)) != 0;
         }
 
+        public void setSelectionWire()
+        {
+            mode = Mode.Wire;
+        }
+
+        public void setSelectionResistor()
+        {
+            mode = Mode.Resistor;
+        }
+
+        public void setSelectionNeutral()
+        {
+            mode = Mode.Neutral;
+        }
+
         private void SelectTerminal(global::BreadboardTerminal terminal)
         {
             if (firstSelectedTerminal == null)
@@ -314,16 +338,46 @@ namespace Project.Scripts.Terminal
                 return;
             }
 
-            Connect(firstSelectedTerminal, terminal);
+            // enum check.
+            if (mode == Mode.Neutral)
+            {
+                
+            }
+            else if (mode == Mode.Wire)
+            {
+                ConnectWire(firstSelectedTerminal, terminal);
+            } else if (mode == Mode.Resistor)
+            {
+                ConnectResistor(firstSelectedTerminal, terminal); 
+            }
+            else
+            {
+                
+            }
+
+
 
             firstSelectedTerminal.SetSelected(false);
             firstSelectedTerminal = null;
         }
+        
 
-        private void Connect(global::BreadboardTerminal first, global::BreadboardTerminal second)
+        private void ConnectWire(global::BreadboardTerminal first, global::BreadboardTerminal second)
         {
-            Debug.Log(
-                $"Connect {first.name} to {second.name}");
+            var wire = Instantiate(prefab);
+            var temp = wire.GetComponent<RoundedBridgeSpline>();
+            temp.Point1 = first.transform;
+            temp.Point2 = second.transform;
+            Debug.Log($"Connect via Wire {first.name} to {second.name}");
+        }
+        
+        private void ConnectResistor(global::BreadboardTerminal first, global::BreadboardTerminal second)
+        {
+            var wire = Instantiate(prefab);
+            var temp = wire.GetComponent<RoundedBridgeSpline>();
+            temp.Point1 = first.transform;
+            temp.Point2 = second.transform;
+            Debug.Log($"Connect via Resistor {first.name} to {second.name}");
         }
 
         private void CancelSelection()

@@ -1,4 +1,5 @@
 using System;
+using Project.Scripts.Terminal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -14,6 +15,7 @@ public class ComponentList : MonoBehaviour
     [SerializeField] private float thumbstickDeadzoneRadius;
     [SerializeField] private float thumbstickTriggerRadius;
     [SerializeField] private Color highlighting;
+    [SerializeField] private GameObject nearFarInteractor;
 
     // define rich text highlighting pre-/suffix
     private string highlightPre;
@@ -70,6 +72,13 @@ public class ComponentList : MonoBehaviour
                     {
                         values += $"{rowData.name}: {rowData.value}{GameGlobalDefines.ToUnitSymbol(rowData.type)}, ";
                     }
+
+                    if (data.type == ComponentType.Resistor)
+                    {
+                        var interactionController = nearFarInteractor.GetComponent<TerminalInteractionController>();
+                        interactionController.setSelectionResistor(); 
+                    }
+                    
                     Debug.Log($"create-button for {data.type.ToString()} was clicked: {values}");
                 };
             }
