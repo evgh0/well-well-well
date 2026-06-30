@@ -14,7 +14,7 @@ public class JumperWire : ComponentObject
     [SerializeField] private GameObject terminalTemplate;
     [SerializeField] private float wireHeight;
 
-    public void PlaceBetween(Terminal from, Terminal to, List<Vector3> corners, int colorIdx)
+    public void PlaceBetween(BreadboardTerminal from, BreadboardTerminal to, List<Vector3> corners, int colorIdx)
     {
         Vector3 first = from.transform.position + (corners[0] - from.transform.position).normalized * this.transform.localScale.x / 10;
         Vector3 last = to.transform.position + (corners[corners.Count - 1] - to.transform.position).normalized * this.transform.localScale.x / 10;
@@ -30,13 +30,11 @@ public class JumperWire : ComponentObject
         GameObject start = Instantiate(terminalTemplate, first, Quaternion.identity, this.transform);
         GameObject end = Instantiate(terminalTemplate, last, Quaternion.identity, this.transform);
 
-        this.terminals[0] = start.GetComponent<Terminal>();
-        this.terminals[1] = end.GetComponent<Terminal>();
+        this.terminals[0] = start.GetComponent<ComponentTerminal>();
+        this.terminals[1] = end.GetComponent<ComponentTerminal>();
 
         terminals[0].SetConnection(from);
         terminals[1].SetConnection(to);
-        from.SetConnection(terminals[0]);
-        to.SetConnection(terminals[1]);
 
         terminals[0].ConstructPin();
         terminals[1].ConstructPin();

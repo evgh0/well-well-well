@@ -3,7 +3,7 @@ using UnityEngine;
 public class ComponentObject : MonoBehaviour
 {
     [SerializeField] protected float componentHeight;
-    [SerializeField] protected Terminal[] terminals;
+    [SerializeField] protected ComponentTerminal[] terminals;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -11,7 +11,7 @@ public class ComponentObject : MonoBehaviour
         
     }
 
-    public void PlaceBetween(Terminal from, Terminal to) 
+    public void PlaceBetween(BreadboardTerminal from, BreadboardTerminal to) 
     {
         if((to.transform.position - from.transform.position).magnitude >= (terminals[0].transform.position - terminals[1].transform.position).magnitude)
         {
@@ -28,8 +28,6 @@ public class ComponentObject : MonoBehaviour
             // connect terminals bidrectional
             terminals[0].SetConnection(from);
             terminals[1].SetConnection(to);
-            from.SetConnection(terminals[0]);
-            to.SetConnection(terminals[1]);
 
             terminals[0].ConstructPin();
             terminals[1].ConstructPin();

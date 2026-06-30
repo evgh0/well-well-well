@@ -1,15 +1,14 @@
-using UnityEditor.MemoryProfiler;
 using UnityEngine;
 
-public class Terminal : MonoBehaviour
+public class ComponentTerminal : MonoBehaviour
 {
     [SerializeField] private GameObject PinStraightPiece;
     [SerializeField] private GameObject PinCornerPiece;
 
 
-    private Terminal connection;
+    private BreadboardTerminal connection;
 
-    public void SetConnection(Terminal to) => connection = to;
+    public void SetConnection(BreadboardTerminal to) => connection = to;
 
     public void ConstructPin()
     {

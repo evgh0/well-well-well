@@ -1,2 +1,18 @@
 fileFormatVersion: 2
 guid: be870561e4d1c7248ba8160e969fbbc2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - resistorTemplate: {fileID: 5581122048473084769, guid: 15c7c3377212c8347a090f6134c2976e, type: 3}
+  - diodeTemplate: {fileID: 3073942931059556409, guid: 4f3ad90dc6760e741afcfec3a480d1f6, type: 3}
+  - capacitorTemplate: {fileID: 6202808248404308777, guid: e9a9783d72eb4c442bd19d2f7f5b172d, type: 3}
+  - inductorTemplate: {fileID: 3169190121090046983, guid: 3a72548ba03ed3a46bb95aa32049f2b3, type: 3}
+  - ledTemplate: {fileID: 1119204283498051576, guid: 076b0a329c47b844f9fd66b9d37978f7, type: 3}
+  - wireTemplate: {fileID: 5607348951388623904, guid: 41b0c640bb2aa434ba26e4d7918c1091, type: 3}
+  - breadboard: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

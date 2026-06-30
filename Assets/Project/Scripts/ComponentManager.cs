@@ -12,13 +12,13 @@ public class ComponentManager : MonoBehaviour
     [SerializeField] private GameObject breadboard;
     [SerializeField] protected float componentScalingFactor;  // to keep the original scaling set this to 1/<breadboard-scale>
 
-    private List<Terminal> boardContacts;
+    private List<BreadboardTerminal> boardContacts;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        boardContacts = new List<Terminal>();
+        boardContacts = new List<BreadboardTerminal>();
 
         Transform board = breadboard.transform.Find("contacts");
         
@@ -26,7 +26,7 @@ public class ComponentManager : MonoBehaviour
         {
             foreach (Transform contact in row)
             {
-                boardContacts.Add(contact.GetComponent<Terminal>());
+                boardContacts.Add(contact.GetComponent<BreadboardTerminal>());
             }
             
         }
