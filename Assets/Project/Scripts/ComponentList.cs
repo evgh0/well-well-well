@@ -73,11 +73,7 @@ public class ComponentList : MonoBehaviour
                         values += $"{rowData.name}: {rowData.value}{GameGlobalDefines.ToUnitSymbol(rowData.type)}, ";
                     }
 
-                    if (data.type == ComponentType.Resistor)
-                    {
-                        var interactionController = nearFarInteractor.GetComponent<TerminalInteractionController>();
-                        interactionController.setSelectionResistor(); 
-                    }
+                    nearFarInteractor.GetComponent<TerminalInteractionController>().SetSelectionMode(data.type);
                     
                     Debug.Log($"create-button for {data.type.ToString()} was clicked: {values}");
                 };

@@ -56,6 +56,32 @@ public sealed class HalfBridgeSpline : MonoBehaviour
 
     private bool hasPreviousState;
 
+    public Transform Point1
+    {
+        get => point1;
+        set
+        {
+            if (point1 == value)
+                return;
+
+            point1 = value;
+            Rebuild();
+        }
+    }
+
+    public Transform Point2
+    {
+        get => point2;
+        set
+        {
+            if (point2 == value)
+                return;
+
+            point2 = value;
+            Rebuild();
+        }
+    }
+
     /// <summary>
     /// Signed difference between Point 1 and Point 2 along the Up axis.
     /// </summary>
