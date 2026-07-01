@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4896052432884947603}
-  - component: {fileID: 2923119197597191509}
+  - component: {fileID: 1066941408816191043}
   m_Layer: 0
   m_Name: ResistorBase
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 5238519456940854660}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2923119197597191509
+--- !u!114 &1066941408816191043
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,13 +42,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 5581122048473084769}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7a0ce55bbfb4f48b9842d0451bccfa, type: 3}
+  m_Script: {fileID: 11500000, guid: 08a0d32cf5267de488391b190a85bced, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ComponentObject
-  componentHeight: 0.3
-  terminals:
+  m_EditorClassIdentifier: Assembly-CSharp::Resistor
+  componentHeight: 0.75
+  componentScale: 1.5
+  inspectorTemplate: {fileID: 5581122048473084769}
+  inspectorComponentTerminals:
   - {fileID: 2830337184147475262}
   - {fileID: 7895706038432176859}
+  inspectorHalfBridgeTemplate: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
 --- !u!1001 &7074527137823328307
 PrefabInstance:
   m_ObjectHideFlags: 0

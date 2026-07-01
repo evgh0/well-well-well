@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 170014106071462927}
-  - component: {fileID: 269775142529596477}
+  - component: {fileID: 7009188542315304730}
   m_Layer: 0
   m_Name: CapacitorBase
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 1284552713368825814}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &269775142529596477
+--- !u!114 &7009188542315304730
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,13 +42,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 6202808248404308777}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7a0ce55bbfb4f48b9842d0451bccfa, type: 3}
+  m_Script: {fileID: 11500000, guid: ed5650533fb5c514fb30c384b703da60, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ComponentObject
-  componentHeight: 0.3
-  terminals:
-  - {fileID: 1776488943244289327}
+  m_EditorClassIdentifier: Assembly-CSharp::Capacitor
+  componentHeight: 0.75
+  componentScale: 1.5
+  inspectorHalfBridgeTemplate: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
+  inspectorTemplate: {fileID: 6202808248404308777}
+  inspectorComponentTerminals:
   - {fileID: 289268625494492465}
+  - {fileID: 1776488943244289327}
 --- !u!1001 &7361655115858054296
 PrefabInstance:
   m_ObjectHideFlags: 0

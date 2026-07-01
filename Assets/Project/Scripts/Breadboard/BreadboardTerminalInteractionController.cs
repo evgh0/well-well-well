@@ -6,6 +6,21 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
 
 namespace Project.Scripts.Terminal
 {
+    
+    enum Mode {
+        Neutral,
+        Resistor,
+        Capacitor,
+        Diode,
+        LED,
+        Button,
+        Voltage_Source,
+        Current_Source,
+        Breadboard,
+        Inductor,
+        Jumper_Wire
+    }
+
     public class TerminalInteractionController : MonoBehaviour
     {
         [SerializeField] private NearFarInteractor rightControllerInteractor;
@@ -13,12 +28,16 @@ namespace Project.Scripts.Terminal
         [SerializeField] private Camera targetCamera;
         [SerializeField] private LayerMask terminalContainerLayers = ~0;
         [SerializeField] private float maxRayDistance = 100f;
+        [SerializeField] private GameObject prefab;
 
         private global::BreadboardTerminal hoveredTerminal;
         private global::BreadboardTerminal firstSelectedTerminal;
         private readonly List<Collider> controllerCastColliders = new List<Collider>();
         private readonly List<RaycastHit> controllerCastHits = new List<RaycastHit>();
         private PointerSource activePointerSource;
+        private Mode mode = Mode.Neutral;
+        private List<BreadboardTerminal> selectedTerminals = new List<BreadboardTerminal>();
+
 
         private enum PointerSource
         {
@@ -40,6 +59,7 @@ namespace Project.Scripts.Terminal
 
             if (useMouseFallbackInEditor && targetCamera == null)
                 targetCamera = Camera.main;
+
         }
 
         private void Update()
@@ -299,31 +319,118 @@ namespace Project.Scripts.Terminal
             return (layerMask.value & (1 << layer)) != 0;
         }
 
-        private void SelectTerminal(global::BreadboardTerminal terminal)
+        public void SetSelectionMode(ComponentType type)
         {
-            if (firstSelectedTerminal == null)
-            {
-                firstSelectedTerminal = terminal;
-                terminal.SetSelected(true);
-                return;
+            switch(type) {
+                case ComponentType.Resistor:
+                    mode = Mode.Resistor;
+                    break;
+                case ComponentType.Capacitor:
+                    mode = Mode.Capacitor;
+                    break;
+                case ComponentType.Inductor:
+                    mode = Mode.Inductor;
+                    break;
+                case ComponentType.Diode:
+                    mode = Mode.Diode;
+                    break;
+                case ComponentType.Button:
+                    mode = Mode.Button;
+                    break;
+                case ComponentType.LED:
+                    mode = Mode.LED;
+                    break;
+                case ComponentType.Jumper_Wire:
+                    mode = Mode.Jumper_Wire;
+                    break;
+                default:
+                    mode = Mode.Neutral;
+                    break;
             }
-
-            if (terminal == firstSelectedTerminal)
-            {
-                CancelSelection();
-                return;
-            }
-
-            Connect(firstSelectedTerminal, terminal);
-
-            firstSelectedTerminal.SetSelected(false);
-            firstSelectedTerminal = null;
         }
 
-        private void Connect(global::BreadboardTerminal first, global::BreadboardTerminal second)
+        public void setSelectionNeutral()
         {
-            Debug.Log(
-                $"Connect {first.name} to {second.name}");
+            mode = Mode.Neutral;
+        }
+
+        private void ClearSelection()
+        {
+            foreach (BreadboardTerminal terminal in selectedTerminals) terminal.SetSelected(false);
+            selectedTerminals.Clear();
+        }
+
+        private void SelectTerminal(global::BreadboardTerminal terminal)
+        {
+
+            if(terminal != null) selectedTerminals.Add(terminal);
+
+            switch (mode)
+            {
+                case Mode.Resistor:
+                    if(Resistor.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Resistor.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+
+                case Mode.Capacitor:
+                    if (Capacitor.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Capacitor.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+
+                case Mode.Inductor:
+                    if (Inductor.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Inductor.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+                case Mode.Jumper_Wire:
+                    if (JumperWire.CheckPlacementPossible(selectedTerminals))
+                    {
+                        JumperWire.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+                case Mode.Diode:
+                    if (Diode.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Diode.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        public List<BreadboardTerminal> GetSelectedTerminals()
+        {
+            return selectedTerminals;
+        }
+
+
+        private void ConnectWire(global::BreadboardTerminal first, global::BreadboardTerminal second)
+        {
+            var wire = Instantiate(prefab);
+            var temp = wire.GetComponent<RoundedBridgeSpline>();
+            temp.Point1 = first.transform;
+            temp.Point2 = second.transform;
+            Debug.Log($"Connect via Wire {first.name} to {second.name}");
+        }
+        
+        private void ConnectResistor(global::BreadboardTerminal first, global::BreadboardTerminal second)
+        {
+            var wire = Instantiate(prefab);
+            var temp = wire.GetComponent<RoundedBridgeSpline>();
+            temp.Point1 = first.transform;
+            temp.Point2 = second.transform;
+            Debug.Log($"Connect via Resistor {first.name} to {second.name}");
         }
 
         private void CancelSelection()

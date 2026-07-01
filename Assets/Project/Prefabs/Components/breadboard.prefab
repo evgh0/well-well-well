@@ -53759,6 +53759,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: breadboard
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
+      propertyPath: m_TagString
+      value: breadboard
+      objectReference: {fileID: 0}
     - target: {fileID: 5281550978798889803, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.008
@@ -54184,23 +54188,23 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 906841456858457733}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 182602745090599717}
+    - targetCorrespondingSourceObject: {fileID: -4414651629790632931, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 130657676597795195}
   m_SourcePrefab: {fileID: 100100000, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
---- !u!1 &7017769857984251571 stripped
+--- !u!1 &3393823970228674559 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
+  m_CorrespondingSourceObject: {fileID: -4414651629790632931, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
   m_PrefabInstance: {fileID: 7900801733139725282}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &906841456858457733
+--- !u!65 &130657676597795195
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7017769857984251571}
+  m_GameObject: {fileID: 3393823970228674559}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -54213,8 +54217,13 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.50457495, y: 0.13876525, z: 0.8244798}
-  m_Center: {x: 0.009325343, y: 0.058105193, z: -0.02519336}
+  m_Size: {x: 0.000542, y: 0.00081000174, z: 0.00007999872}
+  m_Center: {x: -0.000005007227, y: 0.0000050007216, z: 0.000045000634}
+--- !u!1 &7017769857984251571 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c672689099a4d6a4294a273e449edcf2, type: 3}
+  m_PrefabInstance: {fileID: 7900801733139725282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &182602745090599717
 MonoBehaviour:
   m_ObjectHideFlags: 0

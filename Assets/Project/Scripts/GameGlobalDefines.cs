@@ -44,6 +44,20 @@ public class ComponentData
 
 static class GameGlobalDefines
 {
+    private static readonly Dictionary<ComponentType, int> ComponentPinAmountMap = new()
+    {
+        [ComponentType.Resistor] = 2,
+        [ComponentType.Capacitor] = 2,
+        [ComponentType.Inductor] = 2,
+        [ComponentType.Current_Source] = 2,
+        [ComponentType.Voltage_Source] = 2,
+        [ComponentType.Breadboard] = 999,
+        [ComponentType.Jumper_Wire] = 999,
+        [ComponentType.Diode] = 2,
+        [ComponentType.LED] = 2,
+        [ComponentType.Button] = 2,
+    };
+
     private static readonly Dictionary<Quantity, string> QuantityUnitSymbolMap = new()
     {
         [Quantity.Resistance] = "Ω",
@@ -67,6 +81,7 @@ static class GameGlobalDefines
 
     public static string ToUnitSymbol(this Quantity quantity) => QuantityUnitSymbolMap[quantity];
     public static string ToUnitName(this Quantity quantity) => QuantityUnitNameMap[quantity];
+    public static int ToPinAmount(this ComponentType type) => ComponentPinAmountMap[type];
 
 
 }

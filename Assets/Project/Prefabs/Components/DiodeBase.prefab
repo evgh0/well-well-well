@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8038988759666594772}
-  - component: {fileID: 6900786202915530500}
+  - component: {fileID: 6000959192558921706}
   m_Layer: 0
   m_Name: DiodeBase
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 8365260687203452782}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6900786202915530500
+--- !u!114 &6000959192558921706
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,13 +42,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 3073942931059556409}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7a0ce55bbfb4f48b9842d0451bccfa, type: 3}
+  m_Script: {fileID: 11500000, guid: 0affffbf1b4a2174a97026c6273d9bca, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ComponentObject
-  componentHeight: 0.3
-  terminals:
+  m_EditorClassIdentifier: Assembly-CSharp::Diode
+  componentHeight: 0.75
+  componentScale: 1.5
+  inspectorTemplate: {fileID: 3073942931059556409}
+  inspectorComponentTerminals:
   - {fileID: 4784753069588491296}
   - {fileID: 6288736250088113943}
+  inspectorHalfBridgeTemplate: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
 --- !u!1 &6923850370184805407
 GameObject:
   m_ObjectHideFlags: 0
