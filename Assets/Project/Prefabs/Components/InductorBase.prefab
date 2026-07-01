@@ -237,7 +237,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3715392308149120776}
-  - component: {fileID: -2392750727477111812}
+  - component: {fileID: 8489297954193048077}
   m_Layer: 0
   m_Name: InductorBase
   m_TagString: Untagged
@@ -261,7 +261,7 @@ Transform:
   - {fileID: 7825057760689008762}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-2392750727477111812
+--- !u!114 &8489297954193048077
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -270,13 +270,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 3169190121090046983}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7a0ce55bbfb4f48b9842d0451bccfa, type: 3}
+  m_Script: {fileID: 11500000, guid: 8fefb234171d4424897cd56055b51854, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ComponentObject
-  componentHeight: 0.3
-  terminals:
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  componentHeight: 0.75
+  componentScale: 1.5
+  inspectorTemplate: {fileID: 3169190121090046983}
+  inspectorComponentTerminals:
   - {fileID: 3944556756069993124}
   - {fileID: 2191091784206971679}
+  inspectorHalfBridgeTemplate: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
 --- !u!1 &3205684384945208793
 GameObject:
   m_ObjectHideFlags: 0
