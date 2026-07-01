@@ -9,8 +9,16 @@ namespace Project.Scripts.Terminal
     
     enum Mode {
         Neutral,
-        Wire,
-        Resistor
+        Resistor,
+        Capacitor,
+        Diode,
+        LED,
+        Button,
+        Voltage_Source,
+        Current_Source,
+        Breadboard,
+        Inductor,
+        Jumper_Wire
     }
 
     public class TerminalInteractionController : MonoBehaviour
@@ -28,6 +36,8 @@ namespace Project.Scripts.Terminal
         private readonly List<RaycastHit> controllerCastHits = new List<RaycastHit>();
         private PointerSource activePointerSource;
         private Mode mode = Mode.Neutral;
+        private List<BreadboardTerminal> selectedTerminals = new List<BreadboardTerminal>();
+
 
         private enum PointerSource
         {
@@ -49,6 +59,7 @@ namespace Project.Scripts.Terminal
 
             if (useMouseFallbackInEditor && targetCamera == null)
                 targetCamera = Camera.main;
+
         }
 
         private void Update()
@@ -308,14 +319,34 @@ namespace Project.Scripts.Terminal
             return (layerMask.value & (1 << layer)) != 0;
         }
 
-        public void setSelectionWire()
+        public void SetSelectionMode(ComponentType type)
         {
-            mode = Mode.Wire;
-        }
-
-        public void setSelectionResistor()
-        {
-            mode = Mode.Resistor;
+            switch(type) {
+                case ComponentType.Resistor:
+                    mode = Mode.Resistor;
+                    break;
+                case ComponentType.Capacitor:
+                    mode = Mode.Capacitor;
+                    break;
+                case ComponentType.Inductor:
+                    mode = Mode.Inductor;
+                    break;
+                case ComponentType.Diode:
+                    mode = Mode.Diode;
+                    break;
+                case ComponentType.Button:
+                    mode = Mode.Button;
+                    break;
+                case ComponentType.LED:
+                    mode = Mode.LED;
+                    break;
+                case ComponentType.Jumper_Wire:
+                    mode = Mode.Jumper_Wire;
+                    break;
+                default:
+                    mode = Mode.Neutral;
+                    break;
+            }
         }
 
         public void setSelectionNeutral()
@@ -323,44 +354,66 @@ namespace Project.Scripts.Terminal
             mode = Mode.Neutral;
         }
 
+        private void ClearSelection()
+        {
+            foreach (BreadboardTerminal terminal in selectedTerminals) terminal.SetSelected(false);
+            selectedTerminals.Clear();
+        }
+
         private void SelectTerminal(global::BreadboardTerminal terminal)
         {
-            if (firstSelectedTerminal == null)
-            {
-                firstSelectedTerminal = terminal;
-                terminal.SetSelected(true);
-                return;
-            }
 
-            if (terminal == firstSelectedTerminal)
-            {
-                CancelSelection();
-                return;
-            }
+            if(terminal != null) selectedTerminals.Add(terminal);
 
-            // enum check.
-            if (mode == Mode.Neutral)
+            switch (mode)
             {
-                
-            }
-            else if (mode == Mode.Wire)
-            {
-                ConnectWire(firstSelectedTerminal, terminal);
-            } else if (mode == Mode.Resistor)
-            {
-                ConnectResistor(firstSelectedTerminal, terminal); 
-            }
-            else
-            {
-                
-            }
+                case Mode.Resistor:
+                    if(Resistor.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Resistor.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
 
+                case Mode.Capacitor:
+                    if (Capacitor.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Capacitor.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
 
-
-            firstSelectedTerminal.SetSelected(false);
-            firstSelectedTerminal = null;
+                case Mode.Inductor:
+                    if (Inductor.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Inductor.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+                case Mode.Jumper_Wire:
+                    if (JumperWire.CheckPlacementPossible(selectedTerminals))
+                    {
+                        JumperWire.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+                case Mode.Diode:
+                    if (Diode.CheckPlacementPossible(selectedTerminals))
+                    {
+                        Diode.Spawn(selectedTerminals);
+                        ClearSelection();
+                    }
+                    break;
+                default:
+                    break;
+            }
         }
-        
+
+        public List<BreadboardTerminal> GetSelectedTerminals()
+        {
+            return selectedTerminals;
+        }
+
 
         private void ConnectWire(global::BreadboardTerminal first, global::BreadboardTerminal second)
         {
