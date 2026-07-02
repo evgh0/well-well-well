@@ -100,7 +100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3440867407990475272}
-  - component: {fileID: 5345572577833847872}
+  - component: {fileID: -8149567476364966447}
   m_Layer: 0
   m_Name: LEDBase
   m_TagString: Untagged
@@ -124,7 +124,7 @@ Transform:
   - {fileID: 637926818300863737}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5345572577833847872
+--- !u!114 &-8149567476364966447
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -133,16 +133,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1119204283498051576}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0affffbf1b4a2174a97026c6273d9bca, type: 3}
+  m_Script: {fileID: 11500000, guid: fe038be29cd1e5649b9509fb09260f26, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Diode
+  m_EditorClassIdentifier: Assembly-CSharp::LED
   componentHeight: 0.75
   componentScale: 1.5
   inspectorTemplate: {fileID: 1119204283498051576}
   inspectorComponentTerminals:
   - {fileID: 8950471606892384130}
   - {fileID: 5761610090723544451}
-  inspectorHalfBridgeTemplate: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
+  inspectorHalfBridgeTemplate: {fileID: 0}
 --- !u!1 &2084699944170844185
 GameObject:
   m_ObjectHideFlags: 0
