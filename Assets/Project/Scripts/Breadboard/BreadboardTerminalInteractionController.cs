@@ -28,10 +28,9 @@ namespace Project.Scripts.Terminal
         [SerializeField] private Camera targetCamera;
         [SerializeField] private LayerMask terminalContainerLayers = ~0;
         [SerializeField] private float maxRayDistance = 100f;
-        [SerializeField] private GameObject prefab;
+        [SerializeField] private ComponentSpawner componentSpawner;
 
         private global::BreadboardTerminal hoveredTerminal;
-        private global::BreadboardTerminal firstSelectedTerminal;
         private readonly List<Collider> controllerCastColliders = new List<Collider>();
         private readonly List<RaycastHit> controllerCastHits = new List<RaycastHit>();
         private PointerSource activePointerSource;
@@ -50,6 +49,9 @@ namespace Project.Scripts.Terminal
         {
             if (rightControllerInteractor == null)
                 rightControllerInteractor = GetComponent<NearFarInteractor>();
+
+            if (componentSpawner == null)
+                componentSpawner = GetComponent<ComponentSpawner>();
         }
 
         private void Awake()
@@ -60,6 +62,7 @@ namespace Project.Scripts.Terminal
             if (useMouseFallbackInEditor && targetCamera == null)
                 targetCamera = Camera.main;
 
+            ResolveComponentSpawner();
         }
 
         private void Update()
@@ -358,55 +361,36 @@ namespace Project.Scripts.Terminal
         {
             foreach (BreadboardTerminal terminal in selectedTerminals) terminal.SetSelected(false);
             selectedTerminals.Clear();
+            print(selectedTerminals);
         }
 
         private void SelectTerminal(global::BreadboardTerminal terminal)
         {
+            if (terminal == null || mode == Mode.Neutral)
+                return;
 
-            if(terminal != null) selectedTerminals.Add(terminal);
-
-            switch (mode)
+            if (!selectedTerminals.Contains(terminal))
             {
-                case Mode.Resistor:
-                    if(Resistor.CheckPlacementPossible(selectedTerminals))
-                    {
-                        Resistor.Spawn(selectedTerminals);
-                        ClearSelection();
-                    }
-                    break;
-
-                case Mode.Capacitor:
-                    if (Capacitor.CheckPlacementPossible(selectedTerminals))
-                    {
-                        Capacitor.Spawn(selectedTerminals);
-                        ClearSelection();
-                    }
-                    break;
-
-                case Mode.Inductor:
-                    if (Inductor.CheckPlacementPossible(selectedTerminals))
-                    {
-                        Inductor.Spawn(selectedTerminals);
-                        ClearSelection();
-                    }
-                    break;
-                case Mode.Jumper_Wire:
-                    if (JumperWire.CheckPlacementPossible(selectedTerminals))
-                    {
-                        JumperWire.Spawn(selectedTerminals);
-                        ClearSelection();
-                    }
-                    break;
-                case Mode.Diode:
-                    if (Diode.CheckPlacementPossible(selectedTerminals))
-                    {
-                        Diode.Spawn(selectedTerminals);
-                        ClearSelection();
-                    }
-                    break;
-                default:
-                    break;
+                selectedTerminals.Add(terminal);
+                terminal.SetSelected(true);
             }
+
+            if (!TryGetComponentType(mode, out ComponentType componentType))
+                return;
+
+            ResolveComponentSpawner();
+
+            if (componentSpawner == null)
+            {
+                Debug.LogWarning("No ComponentSpawner available for terminal selection.");
+                return;
+            }
+
+            if (!componentSpawner.IsReadyToSpawn(componentType, selectedTerminals))
+                return;
+
+            if (componentSpawner.TrySpawn(componentType, selectedTerminals, out _))
+                ClearSelection();
         }
 
         public List<BreadboardTerminal> GetSelectedTerminals()
@@ -414,31 +398,65 @@ namespace Project.Scripts.Terminal
             return selectedTerminals;
         }
 
+        private void ResolveComponentSpawner()
+        {
+            if (componentSpawner != null)
+                return;
 
-        private void ConnectWire(global::BreadboardTerminal first, global::BreadboardTerminal second)
-        {
-            var wire = Instantiate(prefab);
-            var temp = wire.GetComponent<RoundedBridgeSpline>();
-            temp.Point1 = first.transform;
-            temp.Point2 = second.transform;
-            Debug.Log($"Connect via Wire {first.name} to {second.name}");
+            componentSpawner = GetComponent<ComponentSpawner>();
+
+            if (componentSpawner == null)
+                componentSpawner = FindObjectOfType<ComponentSpawner>();
+
+            if (componentSpawner == null)
+                componentSpawner = gameObject.AddComponent<ComponentSpawner>();
         }
-        
-        private void ConnectResistor(global::BreadboardTerminal first, global::BreadboardTerminal second)
+
+        private static bool TryGetComponentType(
+            Mode selectionMode,
+            out ComponentType componentType)
         {
-            var wire = Instantiate(prefab);
-            var temp = wire.GetComponent<RoundedBridgeSpline>();
-            temp.Point1 = first.transform;
-            temp.Point2 = second.transform;
-            Debug.Log($"Connect via Resistor {first.name} to {second.name}");
+            switch (selectionMode)
+            {
+                case Mode.Resistor:
+                    componentType = ComponentType.Resistor;
+                    return true;
+                case Mode.Capacitor:
+                    componentType = ComponentType.Capacitor;
+                    return true;
+                case Mode.Inductor:
+                    componentType = ComponentType.Inductor;
+                    return true;
+                case Mode.Diode:
+                    componentType = ComponentType.Diode;
+                    return true;
+                case Mode.LED:
+                    componentType = ComponentType.LED;
+                    return true;
+                case Mode.Button:
+                    componentType = ComponentType.Button;
+                    return true;
+                case Mode.Voltage_Source:
+                    componentType = ComponentType.Voltage_Source;
+                    return true;
+                case Mode.Current_Source:
+                    componentType = ComponentType.Current_Source;
+                    return true;
+                case Mode.Breadboard:
+                    componentType = ComponentType.Breadboard;
+                    return true;
+                case Mode.Jumper_Wire:
+                    componentType = ComponentType.Jumper_Wire;
+                    return true;
+                default:
+                    componentType = default;
+                    return false;
+            }
         }
 
         private void CancelSelection()
         {
-            if (firstSelectedTerminal != null)
-                firstSelectedTerminal.SetSelected(false);
-
-            firstSelectedTerminal = null;
+            ClearSelection();
         }
     }
 }
