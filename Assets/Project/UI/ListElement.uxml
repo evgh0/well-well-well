@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Project/UI/ComponentListStyles.uss?fileID=7433441132597879392&amp;guid=c3d48cf58b0097a43beb2b64507db22c&amp;type=3#ComponentListStyles"/>
+    <ui:VisualElement style="flex-grow: 1; width: 600px; background-color: rgba(255, 255, 255, 0);">
+        <ui:Foldout text="ComponentName&#10;" name="FoldoutTemplate" style="width: 600px; background-color: rgba(55, 55, 55, 0.46); color: rgb(255, 255, 255); border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px; margin-top: 2px; -unity-font-style: bold; background-image: none;">
+            <ui:VisualElement name="RowContainer" style="flex-grow: 1; width: 550px; flex-shrink: 0; background-color: rgba(0, 0, 0, 0);"/>
+        </ui:Foldout>
+    </ui:VisualElement>
+</ui:UXML>

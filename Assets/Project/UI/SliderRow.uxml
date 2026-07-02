@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Project/UI/ComponentListStyles.uss?fileID=7433441132597879392&amp;guid=c3d48cf58b0097a43beb2b64507db22c&amp;type=3#ComponentListStyles"/>
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row; width: 550px;">
+        <ui:Label text="Label" name="ValueNameLabel" style="width: 100px; flex-direction: row; flex-basis: auto; -unity-text-align: middle-left; white-space: normal; text-overflow: clip; font-size: 12px;"/>
+        <ui:SliderInt label="" value="42" high-value="100" fill="true" show-input-field="false" inverted="false" direction="Horizontal" name="ValueSlider" style="width: 225px; margin-top: 2px;"/>
+        <ui:Label text="Label" name="CurrentValueLabel" style="font-size: 14px; -unity-text-align: middle-left; width: 75px;"/>
+        <ui:Label text="Label" name="MinMaxValueLabel" style="font-size: 14px; -unity-text-align: middle-right; width: 125px;"/>
+    </ui:VisualElement>
+</ui:UXML>

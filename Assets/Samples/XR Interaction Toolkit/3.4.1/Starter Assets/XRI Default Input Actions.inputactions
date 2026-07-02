@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "XRI Default Input Actions",
     "maps": [
         {
@@ -2665,7 +2666,7 @@
                 {
                     "name": "",
                     "id": "d6fd3bb5-c747-4eba-b599-1c6d7c738e2a",
-                    "path": "<Mouse>/scroll",
+                    "path": "<XRController>{RightHand}/primary2DAxis",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
