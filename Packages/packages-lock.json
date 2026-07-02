@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.evgh.circuit-simulator": {
+      "version": "https://github.com/evgh0/electrify.git?path=/src/CircuitSimulator.Unity#unity-standalone",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "3f815e1073885413f28ee5bb124d32d2d1dd980a"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.12",
       "depth": 0,
