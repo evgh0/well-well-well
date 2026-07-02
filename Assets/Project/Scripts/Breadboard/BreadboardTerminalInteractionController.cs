@@ -28,7 +28,7 @@ namespace Project.Scripts.Terminal
         [SerializeField] private Camera targetCamera;
         [SerializeField] private LayerMask terminalContainerLayers = ~0;
         [SerializeField] private float maxRayDistance = 100f;
-        [SerializeField] private ComponentSpawner componentSpawner;
+        [SerializeField] private CircuitController circuitController;
 
         private global::BreadboardTerminal hoveredTerminal;
         private readonly List<Collider> controllerCastColliders = new List<Collider>();
@@ -50,8 +50,8 @@ namespace Project.Scripts.Terminal
             if (rightControllerInteractor == null)
                 rightControllerInteractor = GetComponent<NearFarInteractor>();
 
-            if (componentSpawner == null)
-                componentSpawner = GetComponent<ComponentSpawner>();
+            if (circuitController == null)
+                circuitController = GetComponent<CircuitController>();
         }
 
         private void Awake()
@@ -62,7 +62,6 @@ namespace Project.Scripts.Terminal
             if (useMouseFallbackInEditor && targetCamera == null)
                 targetCamera = Camera.main;
 
-            ResolveComponentSpawner();
         }
 
         private void Update()
@@ -378,19 +377,15 @@ namespace Project.Scripts.Terminal
             if (!TryGetComponentType(mode, out ComponentType componentType))
                 return;
 
-            ResolveComponentSpawner();
+            if (selectedTerminals.Count < 2) return;
 
-            if (componentSpawner == null)
-            {
-                Debug.LogWarning("No ComponentSpawner available for terminal selection.");
-                return;
-            }
+            var first = selectedTerminals[0];
+            var second = selectedTerminals[1];
 
-            if (!componentSpawner.IsReadyToSpawn(componentType, selectedTerminals))
-                return;
+            TryGetComponentType(mode, out var type);
 
-            if (componentSpawner.TrySpawn(componentType, selectedTerminals, out _))
-                ClearSelection();
+            circuitController.SpawnTwoTerminalComponent(type, first, second);
+            ClearSelection();
         }
 
         public List<BreadboardTerminal> GetSelectedTerminals()
@@ -398,19 +393,7 @@ namespace Project.Scripts.Terminal
             return selectedTerminals;
         }
 
-        private void ResolveComponentSpawner()
-        {
-            if (componentSpawner != null)
-                return;
-
-            componentSpawner = GetComponent<ComponentSpawner>();
-
-            if (componentSpawner == null)
-                componentSpawner = FindObjectOfType<ComponentSpawner>();
-
-            if (componentSpawner == null)
-                componentSpawner = gameObject.AddComponent<ComponentSpawner>();
-        }
+       
 
         private static bool TryGetComponentType(
             Mode selectionMode,

@@ -1,6 +1,8 @@
+using System.Collections.Generic;
+using Project.Scripts.Terminal;
 using UnityEngine;
 
-public class BreadboardTerminal : MonoBehaviour
+public class BreadboardTerminal : Terminal
 {
     [SerializeField] private Renderer targetRenderer;
     [SerializeField] private Material hoverMaterial;
@@ -51,5 +53,10 @@ public class BreadboardTerminal : MonoBehaviour
             return hoverMaterial;
 
         return normalMaterial;
+    }
+
+    public override List<ComponentTerminal> GetConnectedTo()
+    {
+        return new List<ComponentTerminal>();
     }
 }

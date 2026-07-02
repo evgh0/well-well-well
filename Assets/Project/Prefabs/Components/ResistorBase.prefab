@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4896052432884947603}
-  - component: {fileID: 1066941408816191043}
+  - component: {fileID: 5422080037992037668}
   m_Layer: 0
   m_Name: ResistorBase
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 5238519456940854660}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1066941408816191043
+--- !u!114 &5422080037992037668
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,16 +42,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5581122048473084769}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08a0d32cf5267de488391b190a85bced, type: 3}
+  m_Script: {fileID: 11500000, guid: 790d3f745c756c48fa9c584bf0127f91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Resistor
-  componentHeight: 0.75
-  componentScale: 1.5
-  inspectorTemplate: {fileID: 5581122048473084769}
-  inspectorComponentTerminals:
-  - {fileID: 2830337184147475262}
-  - {fileID: 7895706038432176859}
-  inspectorHalfBridgeTemplate: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
+  halfBridgePrefab: {fileID: 5957914844356699090, guid: 2979e43625b2dc14ab47efe2535a3c48, type: 3}
+  firstTerminal: {fileID: 53723821799708251}
+  secondTerminal: {fileID: 5362260945244620734}
 --- !u!1001 &7074527137823328307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -104,35 +100,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: Resistor
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5001991065627165453, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
+    - {fileID: 1134601699772207848, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
---- !u!114 &2830337184147475262 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5001991065627165453, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
+--- !u!1 &53723821799708251 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7103049053525188200, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
   m_PrefabInstance: {fileID: 7074527137823328307}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 633e05523b9c49b4799cc431bdd7b5cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!4 &5238519456940854660 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3071227638887253431, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
   m_PrefabInstance: {fileID: 7074527137823328307}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7895706038432176859 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1134601699772207848, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
+--- !u!1 &5362260945244620734 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2902384246957248397, guid: b61cf0046b0996c458a56f0f8a927f00, type: 3}
   m_PrefabInstance: {fileID: 7074527137823328307}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 633e05523b9c49b4799cc431bdd7b5cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
